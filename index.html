@@ -1,0 +1,127 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Salary Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel = "stylesheet" href = "style.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Teacher Salary Calculator</h1>
+            <p class="subtitle">Calculate salaries with leave management</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="calendar-section">
+                <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Attendance Calendar</h2>
+                
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <div class="nav-buttons">
+                            <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="month-year" id="month-year">September 2023</div>
+                        <button id="today-btn">Today</button>
+                    </div>
+                    
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar days will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="teacher-selector">
+                    <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> Teacher Management</h2>
+                    
+                    <div class="teacher-input">
+                        <input type="text" id="teacher-name" placeholder="Teacher name">
+                        <input type="number" id="teacher-salary" placeholder="Monthly salary">
+                        <input type="month" id="joiningMonth" />
+
+                        <button id="add-teacher"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    
+                    <div class="teacher-list" id="teacher-list">
+                        <!-- Teachers will be listed here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="calculation-section">
+                <h2 class="section-title"><i class="fas fa-calculator"></i> Salary Calculation</h2>
+                
+                <div class="form-group">
+                    <label for="selected-teacher">Select Teacher</label>
+                    <select id="selected-teacher">
+                        <option value="">-- Select a teacher --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="selected-month">Select Month</label>
+                    <select id="selected-month">
+                        <!-- Months will be populated here -->
+                    </select>
+                </div>
+                
+                <button id="calculate-btn"><i class="fas fa-calculator"></i> Calculate Salary</button>
+                
+                <div class="salary-result" id="salary-result" style="display: none;">
+                    <h3>Salary Details</h3>
+                    <div class="result-item">
+                        <span>Monthly Salary:</span>
+                        <span id="monthly-salary">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Working Days:</span>
+                        <span id="working-days">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Daily Rate:</span>
+                        <span id="daily-rate">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Leaves Taken:</span>
+                        <span id="leaves-taken">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Leave Deductions:</span>
+                        <span id="leave-deductions">₹0</span>
+                    </div>
+                    <div class="result-item total">
+                        <span>Net Salary:</span>
+                        <span id="net-salary">₹0</span>
+                    </div>
+                </div>
+                
+                <div class="leaves-info" id="leaves-info" style="display: none;">
+                    <h4>Leaves Information</h4>
+                    <div class="result-item">
+                        <span>Earned Leaves This Month:</span>
+                        <span id="earned-leaves">1</span>
+                    </div>
+                    <div class="result-item">
+                        <span>extra leaves:</span>
+                        <span id="used-leaves">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Leaves Carried Forward:</span>
+                        <span id="carried-leaves">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Available paid Leaves:</span>
+                        <span id="total-leaves">1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  <script src="script.js">
+  </script>
+</body>
+</html>ss
